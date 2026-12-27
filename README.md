@@ -353,3 +353,6 @@ Yes. Because TLS is handled by pure-Rust `rustls` without OpenSSL system librari
 * **Security Disclosure:** Review [`SECURITY.md`](SECURITY.md) before reporting vulnerabilities.
 
 Released under the **MIT** License. See [`LICENSE`](LICENSE) for full details.
+
+## 🙏 Acknowledgements & Development Notes
+* Architecture design, threat-modeling workflows, and initial Rust async scaffolding were developed in collaboration with **Google Gemini**.
