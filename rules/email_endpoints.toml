@@ -1,0 +1,15 @@
+[[endpoint]]
+name = "Gravatar"
+domain = "gravatar.com"
+method = "GET"
+url_template = "https://gravatar.com/{email_sha256}.json"
+expected_status = 200
+rate_limit_ms = 250
+
+[[endpoint]]
+name = "GitHub Commit Search"
+domain = "github.com"
+method = "GET"
+url_template = "https://api.github.com/search/users?q={email}+in:email"
+expected_status = 200
+rate_limit_ms = 1200
