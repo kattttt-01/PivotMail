@@ -21,7 +21,7 @@ name = "Keybase"
 domain = "keybase.io"
 url_template = "https://keybase.io/{handle}"
 expected_status = 200
-error_strings = ["Not Found", "404"]
+error_strings = ["Not Found", "We couldn't find"]
 bio_selector = "div.bio"
 rate_limit_ms = 200
 
