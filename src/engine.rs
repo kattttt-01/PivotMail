@@ -75,14 +75,26 @@ pub async fn run_email_checks(
                 .replace("{email_sha256}", &email_hash);
 
             let response = send_with_backoff(&client, &rule.method, &url).await?;
-            if response.status().as_u16() == rule.expected_status {
-                Ok(Some(EmailHit {
-                    domain: rule.domain.to_lowercase(),
-                    endpoint_name: rule.name,
-                }))
-            } else {
-                Ok(None)
+            if response.status().as_u16() != rule.expected_status {
+                return Ok(None);
             }
+
+            // GitHub Search API returns HTTP 200 even when total_count == 0.
+            if rule.domain.eq_ignore_ascii_case("github.com") {
+                let body = response.text().await.map_err(|_| ())?;
+                let has_results = serde_json::from_str::<serde_json::Value>(&body)
+                    .ok()
+                    .and_then(|v| v.get("total_count")?.as_u64())
+                    .is_some_and(|count| count > 0);
+                if !has_results {
+                    return Ok(None);
+                }
+            }
+
+            Ok(Some(EmailHit {
+                domain: rule.domain.to_lowercase(),
+                endpoint_name: rule.name,
+            }))
         });
     }
 
